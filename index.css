@@ -1,0 +1,178 @@
+/* Base styles and reset */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background-color: #f0f4f8; 
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+/* Form and Table Container Styling */
+.form-container, .table-container {
+  background-color: #ffffff;
+  width: 100%;
+  padding: 16px;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+}
+
+.form-container {
+  max-width: 500px;
+}
+
+.table-container {
+  max-width: 700px;
+  overflow-x: auto; /* Allows scrolling on small screens */
+}
+
+h2 {
+  text-align: center;
+  color: #102a43;
+  margin-bottom: 24px;
+  font-size: 1.5rem;
+}
+
+/* Form Elements */
+.form-group {
+  margin-bottom: 20px;
+}
+
+.row-group {
+  display: flex;
+  flex-direction: column;
+}
+
+label {
+  display: block;
+  margin-bottom: 8px;
+  color: #486581;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+input, select {
+  width: 100%;
+  max-width: 100%;
+  padding: 12px 16px;
+  border: 1px solid #bcccdc;
+  border-radius: 8px;
+  font-size: 1rem;
+  color: #102a43;
+  background-color: #f9fbfd;
+  transition: all 0.2s ease-in-out;
+  /* Fixes dropdown stretch issue */
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+input:focus, select:focus {
+  outline: none;
+  border-color: #3e8ed0;
+  background-color: #ffffff;
+  box-shadow: 0 0 0 3px rgba(62, 142, 208, 0.2);
+}
+
+/* Button Styling */
+.submit-btn {
+  width: 100%;
+  padding: 14px;
+  background-color: #3e8ed0;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: background-color 0.2s ease;
+}
+
+.submit-btn:hover {
+  background-color: #2b74b1;
+}
+
+/* Hide utility */
+.hidden {
+  display: none !important;
+}
+
+/* Trim Table Styling */
+/* Minimalist Table Styling to Guarantee Fit */
+.trim-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed; /* Forces the table to stay strictly inside the screen boundaries */
+}
+
+.trim-table th, 
+.trim-table td {
+  padding: 8px 4px; /* Reduced padding to maximize screen space */
+  text-align: center; /* Centers numbers for better readability in tight spaces */
+  border-bottom: 1px solid #ccc;
+  word-wrap: break-word; /* Forces long text to wrap instead of stretching the screen */
+  font-size: 0.85rem; /* Slightly smaller font to fit 4 columns neatly on mobile */
+}
+
+/* Align the 'Item' column to the left since it contains words */
+.trim-table th:first-child,
+.trim-table td:first-child {
+  text-align: left;
+  width: 35%; /* Gives the text column slightly more room than the number columns */
+}
+
+/* Optional: Keep the bold total row */
+.trim-table .total-row td {
+  font-weight: bold;
+  border-top: 2px solid #333;
+  border-bottom: 2px solid #333;
+}
+
+/* Conversion Box Styling */
+.conversion-box {
+  width: 100%;      
+  display: block;
+  margin-top: 20px;
+  padding: 12px;
+  background-color: #f0f4f8;
+  border-left: 4px solid #3e8ed0;
+  border-radius: 4px;
+  font-size: 0.9rem;
+  color: #486581;
+  text-align: center;
+  font-weight: 500;
+}
+
+footer {
+  margin-top: 24px;
+  text-align: center;
+  color: #9fb3c8;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+footer .heart {
+  color: #e25555;
+}
+
+/* Responsive side-by-side inputs */
+@media (min-width: 600px) {
+  .row-group {
+    flex-direction: row;
+    gap: 16px;
+  }
+  
+  .row-group .form-group {
+    flex: 1;
+    margin-bottom: 20px; 
+  }
+}

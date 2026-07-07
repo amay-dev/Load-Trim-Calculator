@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Flight Weight & Balance</title>
+  <link rel="stylesheet" href="./index.css">
+</head>
+<body>
+
+  <div class="form-container" id="form-container">
+    <h2>Flight Details</h2>
+    <form id="flight-form">
+      
+      <div class="form-group">
+        <label for="aircraft">Aircraft Model</label>
+        <select id="aircraft" name="aircraft" required>
+           </select>
+      </div>
+
+      <div class="form-group">
+        <label for="fuel">Fuel (in Litres)</label>
+        <input type="number" id="fuel" name="fuel" value="200" step="0.1" required>
+      </div>
+
+      <div class="row-group">
+        <div class="form-group">
+          <label for="pilot-weight">Pilot Weight (kg)</label>
+          <input type="number" id="pilot-weight" value="85" name="pilot-weight" step="0.1" required>
+        </div>
+        
+        <div class="form-group">
+          <label for="copilot-weight">Co-Pilot Weight (kg)</label>
+          <input type="number" id="copilot-weight" name="copilot-weight" value="85" step="0.1" required>
+        </div>
+      </div>
+
+      <button type="submit" id="submit-btn" class="submit-btn">Submit Details</button>
+    </form>
+  </div>
+
+  <div class="table-container hidden" id="table-container">
+    <h2>Weight & Balance Trim Sheet</h2>
+    <table class="trim-table">
+      <thead>
+        <tr>
+          <th>Item</th>
+          <th>Weight (kg)</th>
+          <th>Arm (in)</th>
+          <th>Moment</th>
+        </tr>
+      </thead>
+      <tbody id="trim-body">
+        <tr><td>Basic Empty Weight</td><td id="bew-wt">-</td><td id="bew-arm">-</td><td id="bew-mom">-</td></tr>
+        <tr><td>Usable Fuel</td><td id="fuel-wt">-</td><td>48.00</td><td id="fuel-mom">-</td></tr>
+        <tr><td>Pilot</td><td id="pilot-cell-wt">-</td><td>37.00</td><td id="pilot-mom">-</td></tr>
+        <tr><td>Co-Pilot</td><td id="copilot-cell-wt">-</td><td>37.00</td><td id="copilot-mom">-</td></tr>
+        <tr><td>Rear Passengers</td><td>-</td><td>-</td><td>-</td></tr>
+        <tr><td>Baggage Area 1</td><td>-</td><td>-</td><td>-</td></tr>
+        <tr><td>Baggage Area 2</td><td>-</td><td>-</td><td>-</td></tr>
+        <tr class="highlight-row"><td>Ramp Weight</td><td id="ramp-wt">-</td><td id="ramp-arm">-</td><td id="ramp-mom">-</td></tr>
+        <tr><td>Engine Start & Taxi Fuel</td><td id="taxi-wt">-</td><td>48.00</td><td id="taxi-mom">-</td></tr>
+        <tr class="highlight-row total-row"><td>Total Take-Off</td><td id="tow-wt">-</td><td id="tow-arm">-</td><td id="tow-mom">-</td></tr>
+      </tbody>
+      <tfoot>
+        <tr>
+          <td colspan="4" style="border-bottom: none; padding-top: 20px;">
+            <div id="conversion-info" class="conversion-box"></div>
+          </td>
+        </tr>
+      </tfoot>
+    </table>
+  </div>
+
+  <footer>
+    <p>Made with <span class="heart">❤️</span> for aviators</p>
+  </footer>
+  
+  <script src="./index.js"></script>
+</body>
+</html>
