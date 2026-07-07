@@ -119,5 +119,34 @@ flightForm.addEventListener("submit", (e) => {
     document.getElementById("tow-mom").textContent = towMom.toFixed(2);
     
     // Inject dynamic conversion text
-    conversionInfo.innerHTML = `Fuel Conversion: <strong>${fuelLitres} Litres</strong> × 0.72 = <strong>${fuelWtKg.toFixed(2)} kg</strong><br> Total takeoff in lbs: <strong>${towWt.toFixed(2)} kg</strong> × 2.2 = <strong>${towLbs.toFixed(2)} lbs</strong>`;
+    // --- REPLACE YOUR CURRENT conversionInfo.innerHTML WITH THIS: ---
+    
+    // 1. Check CG Limits (35.0 to 47.3) using the Take-Off Arm
+    const cgInches = towArm.toFixed(2);
+    let withinLimitText = "";
+    let limitColor = "";
+
+    if (towArm >= 35.0 && towArm <= 47.3) {
+        withinLimitText = "Yes";
+        limitColor = "#28a745"; // Safe Green
+    } else {
+        withinLimitText = "No";
+        limitColor = "#dc3545"; // Warning Red
+    }
+
+    // 2. Inject fuel conversion (with SG), mass conversion, and CG check
+    conversionInfo.innerHTML = `
+        <div style="margin-bottom: 8px;">
+            Fuel Conversion: <strong>${fuelLitres} Litres</strong> × 0.72 (SG) = <strong>${fuelWtKg.toFixed(2)} kg</strong>
+        </div>
+        <div style="margin-bottom: 8px;">
+            Total Take-Off Mass: <strong>${towWt.toFixed(2)} kg</strong> × 2.2 = <strong>${towLbs.toFixed(2)} lbs</strong>
+        </div>
+        <hr style="border: 0; border-top: 1px solid #bcccdc; margin: 10px 0;">
+        <div>
+            <strong>C.G. in inches = ${cgInches}</strong><br>
+            Within limit: <span style="color: ${limitColor}; font-weight: bold; font-size: 1.1rem;">${withinLimitText}</span><br>
+            <span style="font-size: 0.8rem; color: #486581;">(CG limit Range: 35.0 to 47.3 inches aft of Datum)</span>
+        </div>
+    `;
 });
