@@ -2,13 +2,13 @@
 const aircraftFleet = {
     "VT-AAG": { model: "S", basicEmptyWeight: 760.90, arm: 43.87 },
     "VT-AAL": { model: "S", basicEmptyWeight: 766.50, arm: 43.06 },
-    "VT-SEX": { model: "S", basicEmptyWeight: 763.16, arm: 42.21 },
+    "VT-SEX": { model: "S", basicEmptyWeight: 758.29, arm: 42.89 },
     "VT-TNT": { model: "S", basicEmptyWeight: 760.81, arm: 40.02 },
     "VT-FTV": { model: "S", basicEmptyWeight: 765.00, arm: 39.49 },
     "VT-LEO": { model: "S", basicEmptyWeight: 764.00, arm: 40.18 },
     "VT-ICE": { model: "R", basicEmptyWeight: 765.00, arm: 39.22 },
     "VT-HOT": { model: "R", basicEmptyWeight: 717.00, arm: 41.73 },
-    "VT-RUM": { model: "R", basicEmptyWeight: 717.00, arm: 41.73 }
+    "VT-RUM": { model: "R", basicEmptyWeight: 758.16, arm: 43.03 }
 };
 
 // --- DOM ELEMENTS ---
@@ -96,27 +96,27 @@ flightForm.addEventListener("submit", (e) => {
     // Inject Results into Table
     document.getElementById("bew-wt").textContent = bewWt.toFixed(2);
     document.getElementById("bew-arm").textContent = bewArm.toFixed(2);
-    document.getElementById("bew-mom").textContent = bewMom.toFixed(0);
+    document.getElementById("bew-mom").textContent = bewMom.toFixed(2);
 
     document.getElementById("fuel-wt").textContent = fuelWtKg.toFixed(2);
-    document.getElementById("fuel-mom").textContent = fuelMom.toFixed(0);
+    document.getElementById("fuel-mom").textContent = fuelMom.toFixed(2);
 
     document.getElementById("pilot-cell-wt").textContent = pilotWt.toFixed(2);
-    document.getElementById("pilot-mom").textContent = pilotMom.toFixed(0);
+    document.getElementById("pilot-mom").textContent = pilotMom.toFixed(2);
 
     document.getElementById("copilot-cell-wt").textContent = copilotWt.toFixed(2);
-    document.getElementById("copilot-mom").textContent = copilotMom.toFixed(0);
+    document.getElementById("copilot-mom").textContent = copilotMom.toFixed(2);
 
     document.getElementById("ramp-wt").textContent = rampWt.toFixed(2);
     document.getElementById("ramp-arm").textContent = rampArm.toFixed(2);
-    document.getElementById("ramp-mom").textContent = rampMom.toFixed(0);
+    document.getElementById("ramp-mom").textContent = rampMom.toFixed(2);
 
     document.getElementById("taxi-wt").textContent = taxiWt.toFixed(2);
-    document.getElementById("taxi-mom").textContent = taxiMom.toFixed(0);
+    document.getElementById("taxi-mom").textContent = taxiMom.toFixed(2);
 
     document.getElementById("tow-wt").textContent = towWt.toFixed(2);
     document.getElementById("tow-arm").textContent = towArm.toFixed(2);
-    document.getElementById("tow-mom").textContent = towMom.toFixed(0);
+    document.getElementById("tow-mom").textContent = towMom.toFixed(2);
     
     // Inject dynamic conversion text
     conversionInfo.innerHTML = `Fuel Conversion: <strong>${fuelLitres} Litres</strong> × 0.72 = <strong>${fuelWtKg.toFixed(2)} kg</strong><br> Total takeoff in lbs: <strong>${towWt.toFixed(2)} kg</strong> × 2.2 = <strong>${towLbs.toFixed(2)} lbs</strong>`;
